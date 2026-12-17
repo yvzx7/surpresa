@@ -1,0 +1,362 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    min-height: 100%;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: #fff0f6;
+    background-image:
+        radial-gradient(rgba(255, 255, 255, 0.85) 1.5px, transparent 1.5px),
+        radial-gradient(rgba(231, 84, 128, 0.14) 1.5px, transparent 1.5px),
+        linear-gradient(to right, rgba(231, 84, 128, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(231, 84, 128, 0.08) 1px, transparent 1px);
+    background-size: 64px 64px, 96px 96px, 48px 48px, 48px 48px;
+    background-position: 12px 16px, 38px 44px, 0 0, 0 0;
+    font-family: 'VT323', monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: clip;
+    padding: clamp(12px, 3vw, 32px) clamp(10px, 3vw, 20px);
+    color: #a83265;
+}
+
+/* Corações flutuando */
+.hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.heart {
+    position: absolute;
+    bottom: -30px;
+    color: #ff80ab;
+    text-shadow: 2px 2px 0px #e75480;
+    animation: subir 8s linear infinite;
+    user-select: none;
+}
+
+@keyframes subir {
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+
+/* Janela principal */
+.window {
+    width: 100%;
+    max-width: min(460px, 100%);
+    min-width: 0;
+    margin: auto;
+    background: #fff0f6;
+    border: clamp(3px, 0.9vw, 4px) solid #e75480;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 0 rgba(231, 84, 128, 0.25);
+    z-index: 2;
+}
+
+.window-header {
+    min-height: 48px;
+    background: #ffb6cf;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px clamp(10px, 3vw, 14px);
+    border-bottom: clamp(3px, 0.9vw, 4px) solid #e75480;
+}
+
+.window-header h2 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(11px, 3vw, 14px);
+    letter-spacing: clamp(1px, 0.4vw, 2px);
+    color: #8f2852;
+    white-space: nowrap;
+}
+
+.circles {
+    display: flex;
+    align-items: center;
+    gap: clamp(4px, 1.5vw, 6px);
+    flex-shrink: 0;
+}
+
+.circles span {
+    width: clamp(11px, 3vw, 14px);
+    height: clamp(11px, 3vw, 14px);
+    border-radius: 50%;
+    border: 2px solid #8f2852;
+    background: #ffffff;
+}
+
+.circles span:nth-child(2) {
+    background: #ffe0eb;
+}
+
+.circles span:nth-child(3) {
+    background: #ff80ab;
+}
+
+.close-box {
+    width: clamp(20px, 5vw, 24px);
+    height: clamp(20px, 5vw, 24px);
+    flex-shrink: 0;
+    background: #ffffff;
+    border: 2px solid #e75480;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(10px, 2.8vw, 12px);
+    color: #e75480;
+}
+
+.window-decoration {
+    text-align: center;
+    padding: 10px 8px 4px;
+    font-size: clamp(15px, 4vw, 20px);
+    color: #e75480;
+    background-color: #fff5f8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Conteúdo rosa delicado (sem xadrez) */
+.content {
+    width: 100%;
+    min-width: 0;
+    padding: clamp(18px, 4.5vw, 30px) clamp(12px, 4vw, 20px);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(180deg, #fff9fc 0%, #fff0f6 55%, #ffe6f0 100%);
+    box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.7);
+}
+
+.content h1 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(14px, 4.2vw, 20px);
+    line-height: 1.4;
+    margin-bottom: 14px;
+    color: #a83265;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.pixel-heart {
+    color: #ff80ab;
+    font-size: clamp(20px, 5.5vw, 26px);
+    text-shadow: 2px 2px 0 #a83265;
+}
+
+.question {
+    font-size: clamp(18px, 4.8vw, 24px);
+    line-height: 1.25;
+    color: #8f2852;
+    font-weight: bold;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+/* Área do Sasuke */
+.sasuke {
+    width: 100%;
+    margin: clamp(12px, 3.5vw, 18px) auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.sasuke img {
+    width: clamp(120px, 42vw, 195px);
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    image-rendering: pixelated;
+    display: block;
+}
+
+.subtitle {
+    margin: 8px 0 clamp(14px, 4vw, 20px);
+    font-size: clamp(18px, 4.8vw, 23px);
+    font-weight: bold;
+    color: #8f2852;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+/* Botões */
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(10px, 3vw, 14px);
+    width: 100%;
+}
+
+button {
+    flex: 1 1 120px;
+    max-width: 185px;
+    min-width: 0;
+    min-height: 44px;
+    padding: clamp(10px, 2.8vw, 12px) clamp(10px, 3vw, 16px);
+    border: 3px solid #e75480;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #a83265;
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(10px, 2.9vw, 13px);
+    cursor: pointer;
+    box-shadow: inset -3px -3px 0px #ffe0eb, 0 3px 0 #e75480;
+    transition: transform 0.15s, left 0.2s ease-out, top 0.2s ease-out;
+    touch-action: manipulation;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+#yesBtn, #openLetter {
+    background: #ff80ab;
+    color: #ffffff;
+    text-shadow: 1px 1px 0 #a83265;
+    box-shadow: inset -3px -3px 0px #e75480, 0 3px 0 #e75480;
+}
+
+/* Segunda tela */
+.second-screen {
+    padding: clamp(20px, 5vw, 30px) clamp(14px, 4vw, 20px);
+}
+
+.envelope {
+    font-size: clamp(64px, 18vw, 85px);
+    line-height: 1;
+    margin: clamp(14px, 4vw, 20px) auto;
+    cursor: pointer;
+    animation: pulse 1.5s infinite;
+    user-select: none;
+    touch-action: manipulation;
+}
+
+@keyframes pulse {
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+#openLetter {
+    max-width: min(240px, 100%);
+    width: 100%;
+}
+
+.letter {
+    position: relative;
+    display: none;
+    width: 100%;
+    min-width: 0;
+    background: linear-gradient(160deg, #fff6fa 0%, #f9e8f4 55%, #eef3ff 100%);
+    border: 3px solid #e75480;
+    outline: 2px dashed rgba(168, 50, 101, 0.45);
+    outline-offset: -7px;
+    border-radius: 12px;
+    padding: clamp(18px, 4.5vw, 24px) clamp(14px, 4vw, 20px);
+    margin-top: clamp(14px, 4vw, 20px);
+    font-size: clamp(18px, 4.8vw, 22px);
+    line-height: 1.45;
+    text-align: center;
+    color: #8f2852;
+    box-shadow: inset 0 0 24px rgba(255, 255, 255, 0.7), 0 6px 0 rgba(231, 84, 128, 0.16);
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+.letter::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(rgba(255, 255, 255, 0.95) 1.5px, transparent 1.5px),
+        radial-gradient(rgba(231, 84, 128, 0.16) 1.2px, transparent 1.2px);
+    background-size: 44px 44px, 66px 66px;
+    background-position: 10px 14px, 28px 30px;
+    opacity: 0.75;
+    z-index: 0;
+}
+
+.letter > * {
+    position: relative;
+    z-index: 1;
+}
+
+.letter h2 {
+    font-family: 'Press Start 2P', monospace;
+    margin-bottom: 14px;
+    font-size: clamp(12px, 3.4vw, 14px);
+    line-height: 1.4;
+    color: #e75480;
+}
+
+.letter.show {
+    display: block;
+    animation: appear 0.5s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Telas bem estreitas / celulares pequenos */
+@media (max-width: 360px) {
+    .content {
+        padding: 16px 10px;
+    }
+
+    button {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+}
+
+/* Telas deitadas (landscape) com pouca altura */
+@media (max-height: 540px) and (orientation: landscape) {
+    body {
+        align-items: flex-start;
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+}
